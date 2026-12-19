@@ -104,7 +104,9 @@ jobs:
           npm run bundle
       - name: Make source tarball
         run: |
-          git archive --format=tar.gz -o source.tar.gz --prefix=phantomake/ HEAD
+          git archive --format=tar -o source.tar --prefix=phantomake/ HEAD
+          tar --append --file=source.tar dist/phantomake.cjs
+          gzip source.tar
       - name: Upload tarball to release
         uses: softprops/action-gh-release@v1
         with:
