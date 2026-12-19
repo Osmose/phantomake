@@ -90,8 +90,18 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: latest
       - name: Check out repository code
         uses: actions/checkout@v4
+      - name: npm install
+        run: |
+          npm install
+      - name: Build phantomake
+        run: |
+          npm run bundle
       - name: Make source tarball
         run: |
           git archive --format=tar.gz -o source.tar.gz --prefix=phantomake/ HEAD
