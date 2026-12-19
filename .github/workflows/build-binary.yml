@@ -105,7 +105,7 @@ jobs:
       - name: Make source tarball
         run: |
           git archive --format=tar -o source.tar --prefix=phantomake/ HEAD
-          tar --append --file=source.tar dist/phantomake.cjs
+          tar --append --file=source.tar dist/phantomake.cjs --transform 's,^,phantomake/,'
           gzip source.tar
       - name: Upload tarball to release
         uses: softprops/action-gh-release@v1
